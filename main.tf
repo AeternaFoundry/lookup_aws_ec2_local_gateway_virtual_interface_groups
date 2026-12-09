@@ -11,5 +11,12 @@ data "aws_ec2_local_gateway_virtual_interface_groups" "ec2_local_gateway_virtual
       values = filter.value.values
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
